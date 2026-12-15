@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Rose Meadow cinematic ambient animations (transform & opacity only) */
+@keyframes meadowBreathe {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.035) translate3d(-0.5%, -0.3%, 0); }
+}
+
+@keyframes sunbeamPulse {
+  0%, 100% { opacity: 0.22; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.42; transform: translate3d(1%, 0.5%, 0) scale(1.03); }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28vw, 95vh, 0) rotate(320deg) scale(1.05);
+  }
+}
+
+@keyframes moteFloat {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(12px, -22px, 0) scale(1.15);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes leafSway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.5deg) translate3d(4px, -3px, 0);
+  }
+}
+
+@keyframes roseBloom {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(4deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes beeDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate3d(14vw, -28px, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(28vw, 14px, 0) rotate(-3deg);
+  }
+  75% {
+    transform: translate3d(12vw, 34px, 0) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+}
+
+@keyframes beeDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  30% {
+    transform: translate3d(-16vw, 24px, 0) rotate(-6deg);
+  }
+  65% {
+    transform: translate3d(-26vw, -22px, 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.35) rotate(-14deg);
+  }
+}
+
+@keyframes calmBreathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+.animate-meadow {
+  animation: meadowBreathe 24s ease-in-out infinite;
+}
+
+.animate-sunbeam {
+  animation: sunbeamPulse 9s ease-in-out infinite;
+}
+
+.animate-petal {
+  animation: petalDrift var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+}
+
+.animate-mote {
+  animation: moteFloat var(--mote-duration, 6s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-leaf-sway {
+  animation: leafSway 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-rose-bloom {
+  animation: roseBloom 9s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 8s ease-in-out infinite;
+}
+
+.animate-bee-a {
+  animation: beeDriftA var(--bee-duration, 22s) ease-in-out var(--bee-delay, 0s) infinite;
+}
+
+.animate-bee-b {
+  animation: beeDriftB var(--bee-duration, 26s) ease-in-out var(--bee-delay, 0s) infinite;
+}
+
+.animate-wing {
+  animation: wingFlutter 120ms ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-calm-breathe {
+  animation: calmBreathe 8s ease-in-out infinite;
+}
+
+.animations-paused .animate-meadow,
+.animations-paused .animate-sunbeam,
+.animations-paused .animate-petal,
+.animations-paused .animate-mote,
+.animations-paused .animate-leaf-sway,
+.animations-paused .animate-rose-bloom,
+.animations-paused .animate-glow-pulse,
+.animations-paused .animate-bee-a,
+.animations-paused .animate-bee-b,
+.animations-paused .animate-wing,
+.animations-paused .animate-calm-breathe {
+  animation-play-state: paused !important;
+}
+
+.pressable {
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-meadow,
+  .animate-sunbeam,
+  .animate-petal,
+  .animate-mote,
+  .animate-hero-in {
+    animation: none !important;
+  }
+}
